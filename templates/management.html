@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — AutoCare{% endblock %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span>AC</span><strong>AutoCare</strong></a>
+    <nav>
+      <a href="/"><span>▦</span> Overview</a>
+      <a class="{{ 'active' if page=='customers' }}" href="/customers"><span>◎</span> Customers</a>
+      <a class="{{ 'active' if page=='vehicles' }}" href="/vehicles"><span>◆</span> Vehicles</a>
+      <a class="{{ 'active' if page=='appointments' }}" href="/appointments"><span>◷</span> Appointments</a>
+      <a class="{{ 'active' if page=='staff' }}" href="/staff"><span>♙</span> Staff</a>
+      <a class="{{ 'active' if page=='services' }}" href="/services"><span>⌁</span> Services</a>
+      <a class="{{ 'active' if page=='work-orders' }}" href="/work-orders"><span>▣</span> Work Orders</a>
+      <a class="{{ 'active' if page=='inventory' }}" href="/inventory"><span>▤</span> Inventory</a>
+      <a class="{{ 'active' if page=='suppliers' }}" href="/suppliers"><span>◇</span> Suppliers</a>
+      <a class="{{ 'active' if page=='invoices' }}" href="/invoices"><span>₹</span> Invoices</a>
+      <a class="{{ 'active' if page=='history' }}" href="/history"><span>↺</span> Service History</a>
+      <a class="{{ 'active' if page=='reports' }}" href="/reports"><span>⌗</span> Reports</a>
+    </nav>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="eyebrow mb-1">Management</p><h2>{{ title }}</h2></div>
+      <div><button id="addButton" class="btn btn-primary btn-sm">+ Add record</button> <a class="btn btn-outline-primary btn-sm" href="/logout">Logout</a></div>
+    </header>
+    <section class="panel">
+      <div class="table-toolbar">
+        <input id="searchInput" class="form-control" type="search" placeholder="Search records">
+        <span id="recordCount" class="text-secondary"></span>
+      </div>
+      <div id="tableContainer" class="table-responsive"><div class="loading-state">Loading records…</div></div>
+    </section>
+  </main>
+</div>
+<div class="modal fade" id="recordModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Add record</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><form id="recordForm"></form></div>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.AUTOCARE_PAGE={{ page|tojson }};</script>
+<script src="{{ url_for('static', filename='js/management.js') }}"></script>
+{% endblock %}

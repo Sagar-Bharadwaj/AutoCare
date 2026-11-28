@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AutoCare{% endblock %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span>AC</span><strong>AutoCare</strong></a>
+    <nav>
+      <a class="active" href="/"><span>▦</span> Overview</a>
+      <a href="/customers"><span>◎</span> Customers</a>
+      <a href="/vehicles"><span>◆</span> Vehicles</a>
+      <a href="/appointments"><span>◷</span> Appointments</a>
+      <a href="/staff"><span>♙</span> Staff</a>
+      <a href="/services"><span>⌁</span> Services</a>
+      <a href="/work-orders"><span>▣</span> Work Orders</a>
+      <a href="/inventory"><span>▤</span> Inventory</a>
+      <a href="/suppliers"><span>◇</span> Suppliers</a>
+      <a href="/invoices"><span>₹</span> Invoices</a>
+      <a href="/history"><span>↺</span> Service History</a>
+      <a href="/reports"><span>⌗</span> Reports</a>
+    </nav>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="eyebrow mb-1">Operations overview</p><h2>Good day, Workshop Team</h2></div>
+      <a class="btn btn-outline-primary btn-sm" href="/logout">Logout</a>
+    </header>
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card"><span>Customers</span><strong id="kpiCustomers">—</strong></div>
+      <div class="kpi-card"><span>Vehicles</span><strong id="kpiVehicles">—</strong></div>
+      <div class="kpi-card"><span>Work Orders</span><strong id="kpiWorkOrders">—</strong></div>
+      <div class="kpi-card"><span>Completed</span><strong id="kpiCompleted">—</strong></div>
+      <div class="kpi-card accent"><span>Invoiced Revenue</span><strong id="kpiRevenue">—</strong></div>
+      <div class="kpi-card"><span>Outstanding</span><strong id="kpiPending">—</strong></div>
+    </section>
+    <section class="chart-grid">
+      <article class="panel"><div class="panel-heading"><h3>Monthly Revenue</h3><small>Invoiced</small></div><canvas id="revenueChart"></canvas></article>
+      <article class="panel"><div class="panel-heading"><h3>Work Order Status</h3></div><canvas id="statusChart"></canvas></article>
+      <article class="panel"><div class="panel-heading"><h3>Revenue by Category</h3></div><canvas id="categoryChart"></canvas></article>
+      <article class="panel"><div class="panel-heading"><h3>Mechanic Performance</h3></div><div id="mechanicList" class="compact-list"></div></article>
+    </section>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
