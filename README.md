@@ -38,19 +38,6 @@ GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE, CREATE ROUTINE, TRIGGER ON autoca
 FLUSH PRIVILEGES;
 ```
 
-## Windows Run Instructions
-
-```powershell
-cd C:\Users\sagar\Desktop\AutoCare
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-python app.py
-```
-
-Edit `.env` with the MySQL application credentials, then open `http://127.0.0.1:5000`.
-
 ## Demonstration Accounts
 
 | Role | Username | Password |
